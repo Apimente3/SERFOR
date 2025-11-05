@@ -1,0 +1,60 @@
+package pe.gob.serfor.mcsniffs.entity;
+import java.io.Serializable;
+import lombok.*;
+import java.util.Date;
+
+@Data
+public class CensoForestalDetalleDesktopEntity extends AuditoriaEntity implements Serializable {
+
+    private Integer idCensoForestalDetalle;
+	private Integer parcelaCorte;
+	private Integer bloque;
+	private Integer faja;
+	private String idTipoRecurso;
+	private Integer idTipoBosque;
+	private String correlativo;
+	private Integer idCodigoEspecie;
+	private Integer idnombreComun;
+	private Integer idnombreCientifico;
+	private String descripcionOtros;
+	private String codigoTipoArbol;
+	private Double dap;
+	private Double alturaComercial;
+	private Double alturaTotal;
+	private String codigoArbolCalidad;
+	private Double volumen ;
+	private Double factorForma;
+	private Double categoriaDiametrica;
+	private Integer zona;
+	private String nota;
+	private double cantidad;
+	private String codigoUnidadMedida;
+	private String productoTipo;
+	private String estado;
+	private Integer idCensoForestal;
+	private Double superficie;
+	private String nombreComun ;
+	private String nombreCientifico ;
+	private String nombreNativo ;
+	private String nombreComercial ;
+	private String nombreAlterno ;
+	private String familia;
+	private String estadoArbol;
+	private String condicionArbol;
+	private Integer numeroCorrelativoArbol;
+	private Integer unidadTrabajo;
+	private String codigoDeArbol;
+	private Boolean mortandad;
+	private String bloqueQuincenal ;
+	private String parcelaCorta ;
+	private Integer idPlanManejo;
+	private String coordEste;
+	private String coordNorte;
+	private Date fechaTala;
+	private Double volumenTala;
+	private Date fechaTrozado ;
+	private Double volumenTrozado;
+	private String codigoEstadoArbol;
+	private Integer resultado;
+	private String tipoArbol;
+}

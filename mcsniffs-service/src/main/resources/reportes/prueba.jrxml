@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.17.0-6d93193241dd8cc42629e188b94f9e0bc5722efd  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="prueba" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="673bc2bd-6869-4597-8fb7-75194d2fdbb5">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapterPrueba.xml"/>
+	<queryString language="JSON">
+		<![CDATA[]]>
+	</queryString>
+	<field name="descripcion" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="descripcion"/>
+		<fieldDescription><![CDATA[descripcion]]></fieldDescription>
+	</field>
+	<field name="titulo" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="titulo"/>
+		<fieldDescription><![CDATA[titulo]]></fieldDescription>
+	</field>
+	<field name="logo" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="logo"/>
+		<fieldDescription><![CDATA[logo]]></fieldDescription>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="64" splitType="Stretch">
+			<textField>
+				<reportElement x="40" y="20" width="420" height="30" uuid="4c62fb8b-7a09-4417-a434-d43794cee637"/>
+				<textFieldExpression><![CDATA[$F{titulo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="362" splitType="Stretch">
+			<textField>
+				<reportElement x="40" y="40" width="100" height="30" uuid="bef83cfb-4a47-4eec-a609-3b6ca558de51"/>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="80" y="90" width="274" height="110" uuid="7111f0b0-223c-4b5d-9b53-fdce9d59fe45"/>
+				<imageExpression><![CDATA[net.sf.jasperreports.engine.util.JRImageLoader.getInstance(new SimpleJasperReportsContext()).loadAwtImageFromBytes(Base64.getDecoder().decode($F{logo}))]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="80" y="220" width="274" height="110" uuid="0c42ffcc-7a80-4978-b062-2812e4921ebc"/>
+				<imageExpression><![CDATA[this.getClass().getResourceAsStream("/reportes/logo-agricultura.jpg")]]></imageExpression>
+			</image>
+		</band>
+	</detail>
+</jasperReport>

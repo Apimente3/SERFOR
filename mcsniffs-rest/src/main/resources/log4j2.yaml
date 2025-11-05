@@ -1,0 +1,27 @@
+Configuration:
+  status: debug
+
+  Appenders:
+    Console:
+      name: CONSOLE
+      target: SYSTEM_OUT
+      PatternLayout:
+        Pattern: "%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"
+    RollingRandomAccessFile:
+      - name: PAYLOAD
+        fileName: /opt/wildfly/logs/apps/mcsniffs/mcsniffs.log
+        filePattern: "/opt/wildfly/logs/apps/mcsniffs/$${date:yyyy-MM}/mcsniffs-%d{MM-dd-yyyy}-%i.log.gz"
+        PatternLayout:
+          Pattern: "%d{HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"
+        Policies:
+          SizeBasedTriggeringPolicy:
+            size: 5MB
+          DefaultRollOverStrategy:
+            max: 10
+
+  Loggers:
+    Root:
+      level: debug
+      AppenderRef:
+        - ref: CONSOLE
+        - ref: PAYLOAD

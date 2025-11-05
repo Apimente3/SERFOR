@@ -1,0 +1,26 @@
+# ===================================================================
+# Spring Boot configuration - Prod
+# ===================================================================
+
+spring:
+    application.name: proceso-rest3
+    jackson:
+        serialization.indent_output: true
+    datasource:
+        jndi-mcsniffs : java:/MCSNIFFS
+        jndi-seguridad : java:/MMCSNIFFSSEGURIDAD
+        jndi-corecentral : java:/MCSNIFFSCORECENTRAL
+
+    jpa:
+        database-platform: org.hibernate.dialect.SQLServer2012Dialect
+        #database-platform: org.hibernate.dialect.MySQL8Dialect
+        database: SQL_SERVER
+        #database: MYSQL
+        show-sql: false
+        properties:
+            hibernate.cache.use_second_level_cache: false
+            hibernate.cache.use_query_cache: false
+            hibernate.generate_statistics: true
+            hibernate.proc.param_null_passing: true
+            hibernate.show_sql: true
+            show-sql: true

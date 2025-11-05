@@ -1,0 +1,37 @@
+# ===================================================================
+# Spring Boot configuration - Dev
+# ===================================================================
+spring:
+    application.name: proceso-rest
+    jackson:
+        serialization.indent_output: true
+    datasource:
+        #jndi-mcsniffs : java:/MCSNIFFS
+        SERFOR_BDMCSNIFFS:
+            driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+            url: jdbc:sqlserver://10.6.1.112;databaseName=SERFOR_BDMCSNIFFS_QA3;
+            username: usMcSniffsQA3
+            password: Xw3rf0rM@gd@l3n@
+        SERFOR_BDCORECENTRAL:
+            driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+            url: jdbc:sqlserver://10.6.1.112;databaseName=SERFOR_BDCORECENTRAL_QA3;
+            username: usMcSniffsQA3
+            password:  Xw3rf0rM@gd@l3n@
+        SERFOR_BDSEGURIDAD:
+            driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+            url: jdbc:sqlserver://10.6.1.112;databaseName=SERFOR_BDSEGURIDAD_QA3;
+            username: usMcSniffsQA3
+            password:  Xw3rf0rM@gd@l3n@
+jpa:
+    #         database-platform: org.hibernate.dialect.MySQL8Dialect
+    #         database: MYSQL
+    database-platform: org.hibernate.dialect.SQLServer2012Dialect
+    database: SQL_SERVER
+    show-sql: true
+    properties:
+        hibernate.cache.use_second_level_cache: false
+        hibernate.cache.use_query_cache: false
+        hibernate.generate_statistics: true
+        hibernate.proc.param_null_passing: true
+        hibernate.show_sql: true
+        show-sql: true

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- configuracion para desarrollo -->
+<jboss-web>
+        <context-root>/proceso-rest</context-root>
+</jboss-web>
+<!-- configuracion para pase a qa -->
+<!--<jboss-web>
+        <context-root>/proceso-rest3</context-root>
+</jboss-web> -->
+<!-- configuracion para pase a produccion -->
+<!--<jboss-web>
+        <context-root>/apis/proceso-rest</context-root>
+</jboss-web>-->

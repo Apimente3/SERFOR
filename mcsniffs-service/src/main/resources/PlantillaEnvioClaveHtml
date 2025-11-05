@@ -1,0 +1,18 @@
+<html>
+   	<body>
+   		<div>
+   		    Sr(a)(ta) <strong>$$nombreEmpleado</strong>:
+   		    <br>
+   		    <br>Por medio de la presente se pone en conocimiento que con fecha y hora <strong>$$fechaSistemaHora</strong> se ha generado el c&oacute;digo de marcaci&oacute;n:
+   		    <br>
+   		    <br><h1><strong>$$codigo</strong></h1>
+   		    <br><strong>Usar&aacute; este c&oacute;digo para sus marcaciones del d&iacute;a de hoy.</strong>
+   		    <br>
+   		    <br><h4>El sistema de correo electr&oacute;nico del SERFOR est&aacute; destinado &uacute;nicamente para fines informativos, cualquier otro uso contraviene las pol&iacute;ticas de la Instituci&oacute;n.</h4>
+   		    <br>
+            <br>
+            <h4>Toda la informaci&oacute;n contenida en este mensaje es confidencial y de uso exclusivo de la Oficina de Recursos Humanos.</h4>
+            <h4>Su divulgaci&oacute;n, copia y/o adulteraci&oacute;n est&aacute;n prohibidas y s&oacute;lo debe ser conocida por la persona a quien se dirige este mensaje.</h4>
+   		</div>
+   	</body>
+</html>

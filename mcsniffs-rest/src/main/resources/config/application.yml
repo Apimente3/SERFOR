@@ -1,0 +1,19 @@
+# ===================================================================
+# Spring Boot configuration - Application
+# ===================================================================
+
+spring:
+    profiles:
+        active: dev
+        
+serfor:
+    #SIGLAS DEL SISTEMA: Asistencia de Personal
+    sistema: AP
+    https: false
+    cors: # By default CORS is disabled. Uncomment to enable.
+        allowed-origins: "*"
+        allowed-methods: GET, PUT, PATCH, POST, DELETE, OPTIONS
+        allowed-headers: "*"
+        exposed-headers:
+        allow-credentials: true
+        max-age: 1800
