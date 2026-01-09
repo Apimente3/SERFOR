@@ -899,7 +899,7 @@ public class InventarioCensoForestalRepositoryImpl extends BaseRepository<Invent
 			JdbcTemplate jdbcTemplate = new JdbcTemplate(ds);
 			jdbcTemplate.setResultsMapCaseInsensitive(true);
 			int[][] ids = jdbcTemplate.batchUpdate(
-					"{call planmanejo.inventarioforestalnm_insertardetalle(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}",
+					"{call planmanejo.inventarioforestalnm_insertardetalle(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)}",
 					items, tamanioLote,
 					new ParameterizedPreparedStatementSetter<InventarioForestalEntity.InventarioForestalDetalleEntity>() {
 						public void setValues(PreparedStatement ps,
@@ -928,6 +928,9 @@ public class InventarioCensoForestalRepositoryImpl extends BaseRepository<Invent
 							ps.setDate(22, new java.sql.Date(
 									Date.from(item.getFechaActual().atStartOfDay(ZoneId.systemDefault()).toInstant())
 											.getTime()));
+							ps.setObject(23, item.getX(), Types.DOUBLE);      // Coordenada Este
+							ps.setObject(24, item.getY(), Types.DOUBLE);      // Coordenada Norte
+							ps.setString(25, item.getZona());                // Zona UTM (17, 18, 19)
 						}
 					});
 			int[] ids2 = Arrays.stream(ids).flatMapToInt(Arrays::stream).toArray();

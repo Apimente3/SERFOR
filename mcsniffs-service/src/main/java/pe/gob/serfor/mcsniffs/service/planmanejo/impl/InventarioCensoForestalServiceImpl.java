@@ -1276,7 +1276,11 @@ public class InventarioCensoForestalServiceImpl extends BaseService implements I
 				detalle.setIdCondicionArbol(("" + obj.get(14)).isEmpty() ? null
 						: Integer.parseInt(detalle.cadenaRetificadaEnteros("" + obj.get(14))));
 				detalle.setCondicionArbol(("" + obj.get(15)).isEmpty() ? null : "" + obj.get(15));
-				detalle.setDescripcion(("" + obj.get(16)).isEmpty() ? null : "" + obj.get(16));
+				//detalle.setDescripcion(("" + obj.get(16)).isEmpty() ? null : "" + obj.get(16));
+				detalle.setX(("" + obj.get(16)).isEmpty() ? null : Double.parseDouble("" + obj.get(16)));
+				detalle.setY(("" + obj.get(17)).isEmpty() ? null : Double.parseDouble("" + obj.get(17)));
+				// Usamos corrigeEntero por si el Excel lee la zona como "18.0"
+				detalle.setZona(("" + obj.get(18)).isEmpty() ? null : detalle.corrigeEntero("" + obj.get(18)));
 
 				detalle.setVolumen(null);
 				detalle.setAreaBasal(null);
@@ -1315,7 +1319,7 @@ public class InventarioCensoForestalServiceImpl extends BaseService implements I
 						listCensoForestal);
 
 				cantidadRegistrados = Arrays.stream(respuesta2.getIds()).boxed().collect(Collectors.toList()).stream()
-						.filter(t -> t == 1).count();
+						.filter(t -> t == 1 || t == -2).count();
 				if (cantidadRegistrados == listCensoForestal.size())
 					this.transactionManager.commit(status);
 				else
@@ -2575,7 +2579,7 @@ public class InventarioCensoForestalServiceImpl extends BaseService implements I
 
 		try {
 
-//			GeometryFactory gf = new GeometryFactory();
+			GeometryFactory gf = new GeometryFactory();
 //
 //			MultiPolygon multiPoligono = gf
 //					.createMultiPolygon(validacionDto.getParcelas().stream().map(t -> t.getGeometria())
@@ -2714,9 +2718,9 @@ public class InventarioCensoForestalServiceImpl extends BaseService implements I
 				int srid = detalle.getZona().equals("17") ? 32717
 						: detalle.getZona().equals("18") ? 32718 : detalle.getZona().equals("19") ? 32719 : 0;// detalle.getSridOriginal();
 				//parcela
-				//Point punto = gf.createPoint(new CoordinateXY(detalle.getX(), detalle.getY()));
-				//punto.setSRID(srid);
-				//Geometry geometria = Projector.execute(punto, sridBd);
+				Point punto = gf.createPoint(new CoordinateXY(detalle.getX(), detalle.getY()));
+				punto.setSRID(srid);
+				Geometry geometria = Projector.execute(punto, sridBd);
 
 				PropertyMap propiedades = new PropertyMap();
 				propiedades.put("srid", sridBd);
@@ -2732,7 +2736,7 @@ public class InventarioCensoForestalServiceImpl extends BaseService implements I
 				detalle.getGeometria().setPropiedades(propiedades);
 				detalle.getGeometria().setSridOriginal(srid);
 				detalle.getGeometria().setArea(0D);
-				//detalle.getGeometria().setGeometria(geometria);  // descomentar cuando tiene parcela
+				detalle.getGeometria().setGeometria(geometria);  // descomentar cuando tiene parcela
 				detalle.setIdUsuario(dto.getIdUsuario());
 				item.getDetalles().add(detalle);
 
@@ -2902,8 +2906,7 @@ public class InventarioCensoForestalServiceImpl extends BaseService implements I
 				// StopWatch timer = new StopWatch();
 				// timer.start();
 				//validar con parcela
-				respuesta2 = this.repositorio.insertarDetalleLoteSinGeometria(this.dataSource, respuesta2.getId(),
-						item.getDetalles());
+				respuesta2 = this.repositorio.insertarDetalleLote2(this.dataSource, respuesta2.getId(), item.getDetalles());
 				// timer.stop();
 				// System.out.println(timer.getTotalTimeSeconds());
 				cantidadRegistrados = Arrays.stream(respuesta2.getIds()).boxed().collect(Collectors.toList()).stream()
